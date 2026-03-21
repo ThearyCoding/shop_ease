@@ -11,8 +11,11 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "types": ["node"],
+    "typeRoots": ["./types", "./node_modules/@types"],
     "useUnknownInCatchVariables": false
+  },
+  "ts-node": {
+    "files": true
   },
   "include": ["**/*.ts", "types/**/*.d.ts"],
   "exclude": ["dist", "node_modules"]

@@ -1,8 +1,6 @@
 import dotenv from "dotenv";
 import express from "express";
 import path from "path";
-import { WebSocketServer, OPEN } from "ws";
-
 import { connectDatabase } from "./config/db";
 import { registerRoutes } from "./routes";
 
@@ -61,58 +59,6 @@ const startServer = async () => {
   });
 
   registerRoutes(app);
-
-  const wss = new WebSocketServer({ port: 8080 });
-  const riders = new Set<any>();
-  const users = new Set<any>();
-
-  wss.on("connection", (ws) => {
-    ws.on("message", async (message) => {
-      try {
-        const data = JSON.parse(message.toString());
-
-        if (data.type === "identify") {
-          if (data.role === "rider") {
-            riders.add(ws);
-            console.log("Rider connected");
-          } else if (data.role === "user") {
-            users.add(ws);
-            console.log("User connected");
-          }
-        } else if (data.type === "locationUpdate") {
-          const { orderId, latitude, longitude } = data;
-          console.log(
-            `Updated location for order ${orderId}: ${latitude}, ${longitude}`
-          );
-
-          users.forEach((client) => {
-            if (client.readyState === OPEN) {
-              client.send(
-                JSON.stringify({
-                  type: "locationUpdate",
-                  orderId,
-                  latitude,
-                  longitude,
-                })
-              );
-            }
-          });
-        }
-      } catch (error) {
-        console.error("Error processing WebSocket message:", error);
-      }
-    });
-
-    ws.on("close", () => {
-      console.log("WebSocket client disconnected");
-      riders.delete(ws);
-      users.delete(ws);
-    });
-
-    ws.on("error", (error) => {
-      console.error("WebSocket error:", error);
-    });
-  });
 
   app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);

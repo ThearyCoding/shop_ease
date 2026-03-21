@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsc --watch"
+    "dev": "nodemon --watch . --watch .env --ext ts,js,json --exec ts-node index.ts"
   },
   "author": "",
   "license": "ISC",
@@ -33,6 +33,7 @@
     "@types/node": "^24.0.1",
     "@types/ws": "^8.18.1",
     "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
     "typescript": "^5.8.2"
   }
 }

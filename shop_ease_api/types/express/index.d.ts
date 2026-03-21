@@ -1,12 +1,10 @@
-import "express";
+import { JwtPayload } from "jsonwebtoken";
 
 declare global {
   namespace Express {
-    interface AuthUser {
+    interface AuthUser extends JwtPayload {
       id: string;
       role?: string;
-      iat?: number;
-      exp?: number;
     }
 
     interface UploadedFile {

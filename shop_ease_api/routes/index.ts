@@ -1,7 +1,7 @@
 import { Application } from "express";
 
 import authMiddleware from "../middleware/auth.middlewar";
-import brandRouter from "../routers/brand.routes";
+import brandRouter from "../routers/brandRoutes";
 import cartRouter from "../routers/cartRoutes";
 import categoryRouter from "../routers/categoryRoutes";
 import orderRouter from "../routers/orderRoutes";
